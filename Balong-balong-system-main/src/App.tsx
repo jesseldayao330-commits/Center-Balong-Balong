@@ -514,7 +514,7 @@ export default function App() {
       case 'PHARMACIST': return 'Lorna Cruz, RPh (Pharmacist)';
       case 'MHO': return 'Dr. Arthur Sotto, MD (Municipal Health Officer)';
       case 'ADMIN': return 'Ericson Padunan (Admin)';
-      case 'CAPITAN': return 'Ericson Padunan (Kapitan)';
+      case 'CAPITAN': return 'Judith Pila (Kapitan)';
       default: return 'Barangay Health Care Desk';
     }
   };

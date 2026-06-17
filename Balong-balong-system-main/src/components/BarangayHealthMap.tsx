@@ -124,7 +124,8 @@ export const BarangayHealthMap: React.FC<BarangayHealthMapProps> = ({ patients, 
 
               {/* Dynamic Interactive Pin overlays linked to selected Purok */}
               {satellitePins.map((pin) => {
-                const isSelected = selectedPurok === pin.key;
+                const isSelected = selectedPurok === pin.key;const purokTB = patients.filter(p => p.purok === pin.key && p.activePrograms.includes('TB_DOTS')).length;
+const isHighRisk = purokTB > 0;
                 
                 return (
                   <button
@@ -135,14 +136,23 @@ export const BarangayHealthMap: React.FC<BarangayHealthMapProps> = ({ patients, 
                     className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-200 group flex flex-col items-center z-10"
                     title={`Click to analyze ${pin.key}`}
                   >
-                    <div className={`p-1.5 rounded-full shadow-md border ${
-                      isSelected 
-                        ? 'bg-slate-950 border-white text-white scale-125 z-20' 
-                        : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
-                    } transition-all`}>
-                      <MapPin size={isSelected ? 14 : 11} className={isSelected ? 'text-white' : 'text-emerald-600'} />
+                    <div className="relative">
+                      {isHighRisk && (
+                        <>
+                          <span className="animate-ping absolute -top-1 -right-1 h-3 w-3 rounded-full bg-red-500 opacity-75 z-30"></span>
+                          <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-red-600 z-30"></span>
+                        </>
+                      )}
+                      <div className={`p-1.5 rounded-full shadow-md border ${
+                        isSelected
+                          ? 'bg-slate-950 border-white text-white scale-125 z-20'
+                          : isHighRisk
+                          ? 'bg-red-50 border-red-400 text-red-700'
+                          : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                      } transition-all`}>
+                        <MapPin size={isSelected ? 14 : 11} className={isSelected ? 'text-white' : isHighRisk ? 'text-red-600' : 'text-emerald-600'} />
+                      </div>
                     </div>
-                    
                     <span className={`mt-1 text-[9px] font-black px-1.5 py-0.5 rounded-xs shadow-3xs ${
                       isSelected 
                         ? 'bg-slate-950 text-white border border-slate-800' 

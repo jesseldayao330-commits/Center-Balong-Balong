@@ -747,7 +747,7 @@ export const SystemOverview: React.FC<SystemOverviewProps> = ({
             <div className="space-y-2.5 my-1 text-xs font-mono">
               <div className="flex justify-between items-center text-slate-650">
                 <span>Total Registrants:</span>
-                <span className="font-bold text-slate-900">{totalPatients} patients</span>
+                <span className="font-bold text-green-600">{totalPatients} patients</span>
               </div>
               <div className="flex justify-between items-center text-slate-650">
                 <span>Indigent (Malasakit Support):</span>

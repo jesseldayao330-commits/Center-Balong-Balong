@@ -59,7 +59,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       { id: '2', name: 'Arlene Cagas Dayama, RM', role: 'MIDWIFE' as Role, username: 'arlene_midwife', pin: '3333', status: 'Active' },
       { id: '3', name: 'Yvonne Galang, RN', role: 'NURSE' as Role, username: 'yvonne_nars', pin: '2222', status: 'Active' },
       { id: '4', name: 'Ericson Padunan', role: 'ADMIN' as Role, username: 'ericson_admin', pin: '1234', status: 'Active' },
-      { id: '5', name: 'Ericson Padunan', role: 'CAPITAN' as Role, username: 'ericson_capitan', pin: '7777', status: 'Active' },
+      { id: '5', name: 'Judith Pila', role: 'CAPITAN' as Role, username: 'Judith_Pila', pin: '7777', status: 'Active' },
     ];
   });
 
@@ -294,7 +294,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         <div className="absolute right-0 top-0 w-48 h-48 bg-purple-600/10 rounded-full blur-2xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-full text-[10px] font-black uppercase tracking-wider font-mono">
-            <ShieldCheck size={12} />
+            <ShieldCheck size={16} />
             Privileged Administration Console
           </div>
           <h2 className="text-xl font-bold uppercase tracking-wide">Administrator Controls & System Configuration</h2>
